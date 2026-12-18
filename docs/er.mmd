@@ -1,0 +1,45 @@
+erDiagram
+    artist ||..o{ album : "выпускает"
+    album ||..o{ track : "содержит"
+    app_user ||..o{ playlist : "создаёт"
+    playlist ||--o{ playlist_track : "включает"
+    track ||--o{ playlist_track : "входит в подборки"
+
+    artist {
+        bigint artist_id PK
+        text name UK
+        text country
+    }
+    album {
+        bigint album_id PK
+        bigint artist_id FK
+        text title
+        smallint release_year
+    }
+    app_user {
+        bigint app_user_id PK
+        text username UK
+        text email UK
+        timestamptz registered_at
+    }
+    track {
+        bigint track_id PK
+        bigint album_id FK
+        text title
+        integer duration_seconds
+        text genre
+        bigint play_count
+    }
+    playlist {
+        bigint playlist_id PK
+        bigint app_user_id FK
+        text title
+        text description "может быть NULL"
+        timestamptz created_at
+        boolean is_public
+    }
+    playlist_track {
+        bigint playlist_id PK, FK
+        bigint track_id PK, FK
+        timestamptz added_at
+    }
